@@ -1,18 +1,42 @@
 # GBC Web
 
-Game Boy Color in the browser. Self-hosted, single ROM, no build step.
+A minimal gallery and browser player for Game Boy Color homebrew.
+
+## Add a game
+
+Place the ROM under `web/games/<slug>/` and add an entry to `web/games.json`:
+
+```json
+{
+  "games": [
+    {
+      "slug": "my-game",
+      "title": "MY GAME",
+      "description": "Short blurb.",
+      "cover": "games/my-game/cover.png",
+      "rom": "games/my-game/game.gbc"
+    }
+  ]
+}
+```
+
+`cover` is optional. The gallery links to `play.html?game=<slug>`.
 
 ## Run
+
+```bash
+python3 serve.py
+```
+
+Preview one local ROM in the gallery:
 
 ```bash
 python3 serve.py path/to/game.gbc
 ```
 
-Or drop one `.gb` or `.gbc` file into `roms/` and run `python3 serve.py`.
-
 Options: `--port`, `--host`, `--title`, `--rom`.
 
-Prints LAN and Tailscale URLs. Keyboard, touch, and gamepad controls. Saves persist in IndexedDB. The emulator resumes after tab switches.
+The static site lives in `web/` and deploys to GitHub Pages. Keyboard, touch, and gamepad controls. Saves persist in IndexedDB. The emulator resumes after tab switches.
 
 ## Controls
 

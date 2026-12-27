@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#080a10">
+<title>GBC Web</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="play">
+  <main class="play-shell">
+    <header class="play-head">
+      <a class="back" href="./">GALLERY</a>
+      <div class="play-titles">
+        <h1 id="title">Loading...</h1>
+        <div class="sub" id="romInfo"></div>
+      </div>
+    </header>
+
+    <div id="stage">
+      <canvas id="screen" width="160" height="144"></canvas>
+      <div id="loading">Loading ROM...</div>
+    </div>
+
+    <div id="touch" aria-label="Touch controls">
+      <div class="dpad">
+        <button data-btn="UP" aria-label="Up">&#9650;</button>
+        <button data-btn="LEFT" aria-label="Left">&#9664;</button>
+        <button data-btn="RIGHT" aria-label="Right">&#9654;</button>
+        <button data-btn="DOWN" aria-label="Down">&#9660;</button>
+      </div>
+      <div class="ab">
+        <button data-btn="B" aria-label="B">B</button>
+        <button data-btn="A" aria-label="A">A</button>
+      </div>
+    </div>
+
+    <div class="bar">
+      <button id="startBtn">START</button>
+      <button id="selectBtn">SELECT</button>
+      <button id="muteBtn">SOUND ON</button>
+      <button id="resetBtn">RESET</button>
+    </div>
+
+    <div class="hint">
+      <kbd>Arrows</kbd>/<kbd>WASD</kbd> d-pad &nbsp; <kbd>Z</kbd>/<kbd>J</kbd> B &nbsp; <kbd>X</kbd>/<kbd>K</kbd>/<kbd>Space</kbd> A &nbsp; <kbd>Enter</kbd> START &nbsp; <kbd>Shift</kbd> SELECT<br>
+      Saves go to this browser's IndexedDB. Tap or press a key once to unlock sound.
+    </div>
+  </main>
+  <script src="vendor/wasmboy.wasm.umd.js"></script>
+  <script src="player.js"></script>
+</body>
+</html>

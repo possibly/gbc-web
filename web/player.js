@@ -4,6 +4,7 @@
   const muteBtn = document.getElementById('muteBtn');
   const titleEl = document.getElementById('title');
   const romInfo = document.getElementById('romInfo');
+  const slug = new URLSearchParams(location.search).get('game');
 
   let Emu = null;
   let muted = false;
@@ -216,21 +217,41 @@
     doReset();
   });
 
-  async function boot() {
-    let cfg = { title: 'GBC WEB', romName: '', romBytes: 0, romUrl: '/rom.gbc' };
-    try {
-      const res = await fetch('/api/config', { cache: 'no-store' });
-      if (res.ok) cfg = await res.json();
-    } catch (e) {}
+  async function findGame() {
+    const res = await fetch('games.json', { cache: 'no-store' });
+    if (!res.ok) throw new Error('Gallery unavailable.');
+    const data = await res.json();
+    const games = Array.isArray(data) ? data : data.games || [];
+    return games.find((g) => g && g.slug === slug);
+  }
 
-    titleEl.textContent = cfg.title || 'GBC WEB';
-    document.title = (cfg.title || 'GBC WEB') + ' - GBC Web';
-    if (cfg.romName) {
-      const kb = Math.max(1, Math.round((cfg.romBytes || 0) / 1024));
-      romInfo.textContent = cfg.romName + ' (' + kb + ' KB)';
-    } else {
-      romInfo.textContent = '';
+  async function boot() {
+    if (!slug) {
+      titleEl.textContent = 'NO GAME SELECTED';
+      setStatus('Choose a game from the gallery.');
+      window.GbcWeb = { ready: false, error: 'missing game' };
+      return;
     }
+
+    let game;
+    try {
+      game = await findGame();
+    } catch (e) {
+      titleEl.textContent = 'GALLERY UNAVAILABLE';
+      setStatus('Could not load the gallery.');
+      window.GbcWeb = { ready: false, error: String(e) };
+      return;
+    }
+    if (!game) {
+      titleEl.textContent = 'GAME NOT FOUND';
+      setStatus('This game is not in the gallery.');
+      window.GbcWeb = { ready: false, error: 'game not found' };
+      return;
+    }
+
+    titleEl.textContent = game.title || game.slug;
+    document.title = (game.title || game.slug) + ' - GBC Web';
+    romInfo.textContent = game.description || '';
 
     try {
       setStatus('Starting emulator...');
@@ -243,8 +264,8 @@
       }, canvas);
 
       setStatus('Loading ROM...');
-      const res = await fetch(cfg.romUrl || '/rom.gbc', { cache: 'no-store' });
-      if (!res.ok) throw new Error('ROM request failed: HTTP ' + res.status);
+      const res = await fetch(game.rom, { cache: 'no-store' });
+      if (!res.ok) throw new Error('ROM not available.');
       const rom = new Uint8Array(await res.arrayBuffer());
       await Emu.loadROM(rom);
       Emu.disableDefaultJoypad();
@@ -253,10 +274,10 @@
       syncInput(true);
       requestAnimationFrame(pollGamepad);
       setStatus('');
-      window.GbcWeb = { WasmBoy: Emu, ready: true, config: cfg, sources, syncInput, doReset };
+      window.GbcWeb = { WasmBoy: Emu, ready: true, game, sources, syncInput, doReset };
     } catch (err) {
       console.error(err);
-      setStatus('Could not start the emulator: ' + (err && err.message ? err.message : err));
+      setStatus('Could not start the game: ' + (err && err.message ? err.message : err));
       window.GbcWeb = { error: String(err) };
     }
   }

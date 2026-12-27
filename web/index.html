@@ -3,43 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#0b0d14">
+<meta name="theme-color" content="#080a10">
 <title>GBC Web</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <header>
-    <h1 id="title">GBC WEB</h1>
-    <div class="sub" id="romInfo">Loading ROM...</div>
-  </header>
-  <div id="stage">
-    <canvas id="screen" width="160" height="144"></canvas>
-    <div id="loading">Loading ROM...</div>
-  </div>
-  <div id="touch" aria-label="Touch controls">
-    <div class="dpad">
-      <button data-btn="UP" aria-label="Up">&#9650;</button>
-      <button data-btn="LEFT" aria-label="Left">&#9664;</button>
-      <button data-btn="RIGHT" aria-label="Right">&#9654;</button>
-      <button data-btn="DOWN" aria-label="Down">&#9660;</button>
-    </div>
-    <div class="ab">
-      <button data-btn="B" aria-label="B">B</button>
-      <button data-btn="A" aria-label="A">A</button>
-    </div>
-  </div>
-  <div class="bar">
-    <button id="startBtn">START</button>
-    <button id="selectBtn">SELECT</button>
-    <button id="muteBtn">SOUND ON</button>
-    <button id="resetBtn">RESET</button>
-  </div>
-  <div class="hint">
-    <kbd>Arrows</kbd>/<kbd>WASD</kbd> d-pad &nbsp; <kbd>Z</kbd>/<kbd>J</kbd> B &nbsp; <kbd>X</kbd>/<kbd>K</kbd>/<kbd>Space</kbd> A &nbsp; <kbd>Enter</kbd> START &nbsp; <kbd>Shift</kbd> SELECT<br>
-    Saves go to this browser's IndexedDB. Tap or press a key once to unlock sound.
-  </div>
-<script src="vendor/wasmboy.wasm.umd.js"></script>
-<script src="player.js"></script>
+<body class="gallery">
+  <main class="gallery-shell">
+    <header class="gallery-head">
+      <div>
+        <div class="brand">GBC WEB</div>
+        <p class="tagline">Game Boy Color games in the browser.</p>
+      </div>
+    </header>
+
+    <section id="gameGrid" class="grid" aria-label="Games" hidden></section>
+
+    <section id="empty" class="empty" hidden>
+      <h2>NO GAMES YET</h2>
+      <p>Published games will appear here.</p>
+    </section>
+
+    <p id="galleryError" class="gallery-error" hidden></p>
+
+    <footer class="gallery-foot">Powered by WasmBoy</footer>
+  </main>
+  <script src="gallery.js"></script>
 </body>
 </html>
