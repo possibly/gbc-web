@@ -90,6 +90,13 @@ class GbcHandler(BaseHTTPRequestHandler):
             self._send(200, self.server.rom_bytes, "application/octet-stream", "no-store")
             return
 
+        if path == "/" and self.server.rom_bytes is not None:
+            self.send_response(302)
+            self.send_header("Location", "/play.html?game=preview")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
+
         if path == "/":
             path = "/index.html"
         rel = path.lstrip("/")

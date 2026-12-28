@@ -4,6 +4,7 @@
   const muteBtn = document.getElementById('muteBtn');
   const titleEl = document.getElementById('title');
   const romInfo = document.getElementById('romInfo');
+  const hintEl = document.getElementById('hint');
   const slug = new URLSearchParams(location.search).get('game');
 
   let Emu = null;
@@ -158,6 +159,12 @@
     syncInput(false);
     setTimeout(() => { sources.touch[name] = false; syncInput(false); }, 110);
   };
+
+  // Clicking or tapping the game screen acts as A (start on the title, cast in game).
+  canvas.addEventListener('pointerdown', (ev) => {
+    ev.preventDefault();
+    tapButton('A');
+  });
   document.getElementById('startBtn').addEventListener('pointerdown', (ev) => {
     ev.preventDefault();
     tapButton('START');
@@ -252,6 +259,7 @@
     titleEl.textContent = game.title || game.slug;
     document.title = (game.title || game.slug) + ' - GBC Web';
     romInfo.textContent = game.description || '';
+    if (hintEl && !game.noHints) hintEl.hidden = false;
 
     try {
       setStatus('Starting emulator...');
