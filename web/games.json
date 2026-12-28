@@ -1,3 +1,11 @@
 {
-  "games": []
+  "games": [
+    {
+      "slug": "neuralcraft",
+      "title": "NEURALCRAFT",
+      "description": "Two tiny int8 neural nets on one 4 MiB Game Boy Color cart: a 4096-word combiner and a 2048-word transformer.",
+      "cover": "games/neuralcraft/cover.png",
+      "rom": "games/neuralcraft/game.gbc"
+    }
+  ]
 }
