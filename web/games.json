@@ -1,11 +1,54 @@
 {
   "games": [
     {
+      "slug": "the-apartment",
+      "title": "THE APARTMENT",
+      "description": "Autonomous roommate life sim. Observe, direct and influence Alex, Sam and Jules as they cook, clean, feud and compete for the television.",
+      "cover": "games/the-apartment/cover.png",
+      "rom": "games/the-apartment/game.gbc"
+    },
+    {
       "slug": "neuralcraft",
       "title": "NEURALCRAFT",
       "description": "Two tiny int8 neural nets on one 4 MiB Game Boy Color cart: a 4096-word combiner and a 2048-word transformer.",
       "cover": "games/neuralcraft/cover.png",
       "rom": "games/neuralcraft/game.gbc"
+    },
+    {
+      "slug": "emberlight",
+      "title": "EMBERLIGHT",
+      "description": "Game Boy Color spell combat demo.",
+      "cover": "games/emberlight/cover.png",
+      "rom": "games/emberlight/game.gbc"
+    },
+    {
+      "slug": "tf2-gbc",
+      "title": "TF2 GBC",
+      "description": "Capture the flag and control point battles with 5v5 bots and nine classes.",
+      "cover": "games/tf2-gbc/cover.png",
+      "rom": "games/tf2-gbc/game.gbc",
+      "noHints": true
+    },
+    {
+      "slug": "bladebound-gbc",
+      "title": "BLADEBOUND",
+      "description": "Side-scrolling forest action RPG. Equip big swords, daggers, staves, wands and bows, and mix one-handed weapons with off-hand shields or daggers. Every weapon changes walk and attack animations.",
+      "cover": "games/bladebound-gbc/cover.png",
+      "rom": "games/bladebound-gbc/game.gbc"
+    },
+    {
+      "slug": "dustland-gbc",
+      "title": "DUSTLAND",
+      "description": "Wasteland sandbox RPG. Scavenge, trade, hire drifters and fight turn-based body-part combat while caravans, raiders and scavengers run their own lives.",
+      "cover": "games/dustland-gbc/cover.png",
+      "rom": "games/dustland-gbc/game.gbc"
+    },
+    {
+      "slug": "hush-house",
+      "title": "HUSH HOUSE",
+      "description": "Paranormal investigation horror. Search a haunted house room by room, collect tool and behaviour evidence, hide from hunts and name the ghost.",
+      "cover": "games/hush-house/cover.png",
+      "rom": "games/hush-house/game.gbc"
     }
   ]
 }
